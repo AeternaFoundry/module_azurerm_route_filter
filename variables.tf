@@ -12,6 +12,11 @@ Optional:
         - communities (optional)
         - name (optional)
         - rule_type (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -25,6 +30,12 @@ EOT
       name        = optional(string)
       rule_type   = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
